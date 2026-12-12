@@ -1,0 +1,11 @@
+[package]
+name = "delix-ast"
+description = "Syntax tree for the Delix programming language"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+delix-lexer = { path = "../delix-lexer" }

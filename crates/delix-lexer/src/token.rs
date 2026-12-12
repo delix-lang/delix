@@ -10,6 +10,18 @@ pub struct Span {
     pub col: u32,
 }
 
+impl Span {
+    /// Region from the start of `self` to the end of `other`.
+    pub fn join(self, other: Span) -> Span {
+        Span {
+            start: self.start,
+            end: other.end.max(self.end),
+            line: self.line,
+            col: self.col,
+        }
+    }
+}
+
 /// Unit suffix of a quantity literal such as `500ms` or `50pct`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Unit {

@@ -16,6 +16,8 @@ cargo test --workspace
 
 ## Layout
 - `crates/delix-lexer` — tokens and lexer
+- `crates/delix-ast` — syntax tree
+- `crates/delix-parser` — parser (recursive descent + Pratt)
 - `crates/delix-cli` — the `delix` command
 - `examples/` — `.dlx` programs (all must lex/parse cleanly)
 - `docs/` — specification

@@ -10,23 +10,27 @@ pub struct LexError {
 impl LexError {
     /// Human readable report with the offending source line.
     pub fn render(&self, file: &str, src: &str) -> String {
-        let line_no = self.span.line as usize;
-        let text = src.lines().nth(line_no.saturating_sub(1)).unwrap_or("");
-        let width = line_no.to_string().len();
-        let pad = " ".repeat(width);
-        let col = self.span.col.saturating_sub(1) as usize;
-        let span_chars = src
-            .get(self.span.start..self.span.end)
-            .map_or(1, |s| s.lines().next().unwrap_or("").chars().count());
-        let carets = "^".repeat(span_chars.max(1));
-        format!(
-            "error: {msg}\n{pad}--> {file}:{line}:{col1}\n{pad} |\n{line} | {text}\n{pad} | {sp}{carets}\n",
-            msg = self.message,
-            line = line_no,
-            col1 = self.span.col,
-            sp = " ".repeat(col),
-        )
+        render_diagnostic(&self.message, self.span, file, src)
     }
+}
+
+/// Formats `error: message` with the source line and a caret under `span`.
+pub fn render_diagnostic(message: &str, span: Span, file: &str, src: &str) -> String {
+    let line_no = span.line as usize;
+    let text = src.lines().nth(line_no.saturating_sub(1)).unwrap_or("");
+    let width = line_no.to_string().len();
+    let pad = " ".repeat(width);
+    let col = span.col.saturating_sub(1) as usize;
+    let span_chars = src
+        .get(span.start..span.end)
+        .map_or(1, |s| s.lines().next().unwrap_or("").chars().count());
+    let carets = "^".repeat(span_chars.max(1));
+    format!(
+        "error: {message}\n{pad}--> {file}:{line}:{col1}\n{pad} |\n{line} | {text}\n{pad} | {sp}{carets}\n",
+        line = line_no,
+        col1 = span.col,
+        sp = " ".repeat(col),
+    )
 }
 
 #[derive(Debug, Clone, PartialEq)]

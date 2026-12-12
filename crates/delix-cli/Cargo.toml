@@ -13,3 +13,5 @@ path = "src/main.rs"
 
 [dependencies]
 delix-lexer = { path = "../delix-lexer" }
+delix-parser = { path = "../delix-parser" }
+delix-ast = { path = "../delix-ast" }

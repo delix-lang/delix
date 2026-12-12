@@ -8,5 +8,5 @@
 mod lexer;
 mod token;
 
-pub use lexer::{lex, lex_fragment, LexError, LexResult};
+pub use lexer::{lex, lex_fragment, render_diagnostic, LexError, LexResult};
 pub use token::{Keyword, Span, StrPart, Token, TokenKind, Unit};
