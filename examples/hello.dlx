@@ -1,0 +1,13 @@
+// Hello Delix
+!app("Hello Delix") [
+    !window("Main") ~size(800, 500) ~fill(#202433) [
+        *text("Hello World") @ (40, 40)
+            ~font(32)
+            ~ink(#ffffff)
+
+        *rectangle @ (40, 110)
+            ~size(220, 100)
+            ~fill(#3978e8)
+            ~round(12)
+    ]
+]

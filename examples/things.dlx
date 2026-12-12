@@ -1,0 +1,53 @@
+!rule Speaker [
+    !task speak() -> word
+]
+
+!thing Animal [
+    $name: word
+    hidden $energy: count <- 10
+    shared $total: count <- 0
+
+    !init($name: word) [
+        me.name <- $name
+        Animal.total += 1
+    ]
+    !task info -> word [ !give "{me.name} ({me.energy})" ]
+]
+
+!thing Dog : Animal, Speaker [
+    !init($name: word) [ base.init($name) ]
+    over !task speak() -> word [ !give "Woof" ]
+]
+
+!record Point($x: decimal, $y: decimal)
+
+!choice Shape [
+    Circle($r: decimal)
+    Rect($w: decimal, $h: decimal)
+    Empty
+]
+
+!task area($s: Shape) -> decimal [
+    !give !match $s [
+        Circle($r) => 3.14159 * $r ** 2
+        Rect($w, $h) => $w * $h
+        Empty => 0
+    ]
+]
+
+!try [
+    $data <- file.read("a.txt")
+] !catch($e: FileError) [
+    !print("Missing: {$e.message}")
+] !finally [
+    !print("done")
+]
+
+async !task load($url: word) -> word [
+    $r <- !wait http.get($url)
+    !give $r.body
+]
+
+!after(500ms) [ !print("later") ]
+!every(1s) [ !print("tick") ]
+*circle ~size(40) ~fill(#e83939) ~anim(x, 0, 300, 800ms, ease)

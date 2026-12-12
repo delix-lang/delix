@@ -1,0 +1,10 @@
+[package]
+name = "delix-lexer"
+description = "Lexer for the Delix programming language"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]

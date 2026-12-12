@@ -1,0 +1,13 @@
+!app("Counter") [
+    !live $n: count <- 0
+
+    !window("Main") ~size(420, 240) ~fill(#202433) [
+        *column ~pad(24) ~gap(16) [
+            *text("Count: {$n}") ~font(32) ~ink(#ffffff)
+            *row ~gap(12) [
+                *button("-") => click [ $n -= 1 ]
+                *button("+") => click [ $n += 1 ]
+            ]
+        ]
+    ]
+]
