@@ -8,13 +8,14 @@ USAGE:
     delix <COMMAND> [ARGS]
 
 COMMANDS:
+    run <file.dlx>    Run a program
     check <file.dlx>  Check the syntax of a file
     parse <file.dlx>  Print the syntax tree (add --short for a summary)
     lex <file.dlx>    Print the tokens of a file (development tool)
     help              Show this message
     version           Show the version
 
-More commands (run, fmt, watch, build, repl) arrive in later milestones.";
+More commands (fmt, watch, build, repl) arrive in later milestones.";
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
@@ -28,6 +29,7 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Some("lex") => cmd_lex(&args[1..]),
+        Some("run") => cmd_run(&args[1..]),
         Some("check") => cmd_parse(&args[1..], Mode::Check),
         Some("parse") => cmd_parse(&args[1..], Mode::Tree),
         Some(other) => {
@@ -107,4 +109,49 @@ fn cmd_parse(args: &[String], mode: Mode) -> ExitCode {
         Mode::Tree => println!("{:#?}", result.program),
     }
     ExitCode::SUCCESS
+}
+
+fn cmd_run(args: &[String]) -> ExitCode {
+    let Some(path) = args.first() else {
+        eprintln!("error: `delix run` needs a file, e.g. `delix run examples/run_me.dlx`");
+        return ExitCode::FAILURE;
+    };
+    let src = match fs::read_to_string(path) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("error: cannot read `{path}`: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let parsed = delix_parser::parse(&src);
+    if !parsed.errors.is_empty() {
+        for e in &parsed.errors {
+            eprintln!("{}", e.render(path, &src));
+        }
+        eprintln!("cannot run: {} syntax error(s) found", parsed.errors.len());
+        return ExitCode::FAILURE;
+    }
+    let program = parsed.program;
+    // A large stack lets deeply nested Delix calls run without crashing Rust.
+    let worker = std::thread::Builder::new()
+        .stack_size(256 * 1024 * 1024)
+        .spawn(move || delix_interp::run(&program));
+    let handle = match worker {
+        Ok(h) => h,
+        Err(e) => {
+            eprintln!("error: cannot start the interpreter: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    match handle.join() {
+        Ok(Ok(())) => ExitCode::SUCCESS,
+        Ok(Err(e)) => {
+            eprintln!("{}", e.render(path, &src));
+            ExitCode::FAILURE
+        }
+        Err(_) => {
+            eprintln!("error: the interpreter crashed unexpectedly");
+            ExitCode::FAILURE
+        }
+    }
 }

@@ -1,0 +1,15 @@
+[package]
+name = "delix-interp"
+description = "Interpreter for the Delix programming language"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+delix-lexer = { path = "../delix-lexer" }
+delix-ast = { path = "../delix-ast" }
+
+[dev-dependencies]
+delix-parser = { path = "../delix-parser" }

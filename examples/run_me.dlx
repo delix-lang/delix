@@ -1,0 +1,33 @@
+// A first runnable Delix program:  delix run examples/run_me.dlx
+
+!task fizzbuzz($n: count) -> word [
+    ? ($n % 15 == 0) [ !give "FizzBuzz" ]
+    ?elif ($n % 3 == 0) [ !give "Fizz" ]
+    ?elif ($n % 5 == 0) [ !give "Buzz" ]
+    !give !to(word, $n)
+]
+
+!each($i in 1..=15) [ !print(fizzbuzz($i)) ]
+
+!task fact($n: count) -> count [
+    ? ($n <= 1) [ !give 1 ]
+    !give $n * fact($n - 1)
+]
+!print("5! = {fact(5)}")
+
+$total <- 0
+!each($x in {10, 20, 30}) [ $total += $x ]
+!print("total: {$total}")
+
+$double <- $x -> $x * 2
+!print($double(21))
+
+!task greet($name: word, $greeting: word = "Hello") -> word [
+    !give "{$greeting}, {$name}!"
+]
+!print(greet("Delix"))
+!print(greet("Sara", greeting: "Salam"))
+
+$nums <- {5, 3, 8}
+$nums[0] <- 50
+!print($nums, !len($nums), $nums[-1])
