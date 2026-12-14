@@ -52,7 +52,7 @@ Any changes will be published in this document.
 
 For privacy-related questions or concerns, please contact the project maintainer through the official GitHub repository:
 
-https://github.com/smm2318/delix
+https://github.com/delix-lang/delix
 
 ---
 
