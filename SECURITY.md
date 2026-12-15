@@ -13,7 +13,7 @@ Delix is currently under active development. Security updates are provided for t
 
 If you discover a potential security vulnerability in Delix, please report it responsibly.
 
-- **GitHub:** [Open a private security advisory](https://github.com/smm2318/delix/security/advisories/new)
+- **GitHub:** [Open a private security advisory](https://github.com/delix-lang/delix/security/advisories/new)
 - Do not publish sensitive vulnerability details in public issues.
 - Include steps to reproduce the issue and any relevant technical information.
 

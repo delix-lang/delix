@@ -16,6 +16,17 @@ impl LexError {
 
 /// Formats `error: message` with the source line and a caret under `span`.
 pub fn render_diagnostic(message: &str, span: Span, file: &str, src: &str) -> String {
+    render_diagnostic_as("error", message, span, file, src)
+}
+
+/// Like [`render_diagnostic`] with a custom label such as `warning`.
+pub fn render_diagnostic_as(
+    label: &str,
+    message: &str,
+    span: Span,
+    file: &str,
+    src: &str,
+) -> String {
     let line_no = span.line as usize;
     let text = src.lines().nth(line_no.saturating_sub(1)).unwrap_or("");
     let width = line_no.to_string().len();
@@ -26,7 +37,7 @@ pub fn render_diagnostic(message: &str, span: Span, file: &str, src: &str) -> St
         .map_or(1, |s| s.lines().next().unwrap_or("").chars().count());
     let carets = "^".repeat(span_chars.max(1));
     format!(
-        "error: {message}\n{pad}--> {file}:{line}:{col1}\n{pad} |\n{line} | {text}\n{pad} | {sp}{carets}\n",
+        "{label}: {message}\n{pad}--> {file}:{line}:{col1}\n{pad} |\n{line} | {text}\n{pad} | {sp}{carets}\n",
         line = line_no,
         col1 = span.col,
         sp = " ".repeat(col),

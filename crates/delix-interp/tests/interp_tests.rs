@@ -25,7 +25,22 @@ fn run_with(src: &str, input: &str) -> Result<String, String> {
         .unwrap()
 }
 
+/// Programs that run fine must not be rejected by the static checks either.
+fn assert_no_static_errors(src: &str) {
+    let parsed = parse(src);
+    let errors: Vec<String> = delix_sema::analyze(&parsed.program)
+        .into_iter()
+        .filter(|d| d.is_error())
+        .map(|d| format!("{}:{}: {}", d.span.line, d.span.col, d.message))
+        .collect();
+    assert!(
+        errors.is_empty(),
+        "static errors in a valid program: {errors:?}\nprogram:\n{src}"
+    );
+}
+
 fn run(src: &str) -> String {
+    assert_no_static_errors(src);
     match run_with(src, "") {
         Ok(out) => out,
         Err(e) => panic!("runtime error: {e}\nprogram:\n{src}"),
@@ -483,5 +498,16 @@ fn bubble_sort_and_primes() {
     assert_eq!(
         run(src),
         "{1, 2, 5, 7, 9}\n{2, 3, 5, 7, 11, 13, 17, 19, 23, 29}\n"
+    );
+}
+
+#[test]
+fn typed_variadic_arguments_are_checked_one_by_one() {
+    let ok = "!task total(...$nums: count) [\n $s <- 0\n !each($n in $nums) [ $s += $n ]\n !give $s\n]\n!print(total(1, 2, 3))";
+    assert_eq!(run(ok), "6\n");
+    let e = fails("!task total(...$nums: count) [ ]\ntotal(1, \"a\")");
+    assert!(
+        e.contains("argument `nums` of `total`: expected count, found word"),
+        "{e}"
     );
 }

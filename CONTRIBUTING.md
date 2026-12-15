@@ -18,6 +18,7 @@ cargo test --workspace
 - `crates/delix-lexer` — tokens and lexer
 - `crates/delix-ast` — syntax tree
 - `crates/delix-parser` — parser (recursive descent + Pratt)
+- `crates/delix-sema` — static checks: names and gradual types, run before a program starts
 - `crates/delix-interp` — interpreter (values, scopes, evaluation)
 - `crates/delix-cli` — the `delix` command
 - `examples/` — `.dlx` programs (all must lex/parse cleanly)

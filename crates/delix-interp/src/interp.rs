@@ -655,7 +655,22 @@ impl Interpreter {
         let mut pos = positional.into_iter();
         for p in &func.params {
             let value = if p.variadic {
-                Value::List(Rc::new(RefCell::new(pos.by_ref().collect())))
+                let mut items = Vec::new();
+                for v in pos.by_ref() {
+                    items.push(match &p.ty {
+                        Some(ty) => match coerce(ty, v) {
+                            Ok(v) => v,
+                            Err(m) => {
+                                return err(
+                                    format!("argument `{}` of `{fname}`: {m}", p.name),
+                                    span,
+                                )
+                            }
+                        },
+                        None => v,
+                    });
+                }
+                Value::List(Rc::new(RefCell::new(items)))
             } else if let Some(v) = pos.next() {
                 v
             } else if let Some(i) = named.iter().position(|(n, _, _)| *n == p.name) {
@@ -669,13 +684,14 @@ impl Interpreter {
                 );
             };
             let value = match &p.ty {
-                Some(ty) => match coerce(ty, value) {
+                Some(ty) if !p.variadic => match coerce(ty, value) {
                     Ok(v) => v,
                     Err(m) => return err(format!("argument `{}` of `{fname}`: {m}", p.name), span),
                 },
-                None => value,
+                _ => value,
             };
-            declare_var(&scope, &p.name, value, false, p.ty.clone());
+            let slot_ty = if p.variadic { None } else { p.ty.clone() };
+            declare_var(&scope, &p.name, value, false, slot_ty);
         }
         if pos.next().is_some() {
             return err(

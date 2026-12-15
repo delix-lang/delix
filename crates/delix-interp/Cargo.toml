@@ -13,3 +13,4 @@ delix-ast = { path = "../delix-ast" }
 
 [dev-dependencies]
 delix-parser = { path = "../delix-parser" }
+delix-sema = { path = "../delix-sema" }

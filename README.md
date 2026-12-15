@@ -34,8 +34,9 @@ Early development. The language is specified; the implementation is just startin
 | M1 | Lexer with tests | done |
 | M2 | Parser and AST (`delix check`, `delix parse`) | done |
 | M3 | Core interpreter (`delix run`) | done |
-| M4 | Semantic analysis and type checking | next |
-| M5+ | Collections, objects, modules, VM, graphics, tooling | planned |
+| M4 | Semantic analysis and type checking (`delix check`) | done |
+| M5 | Collections, strings, `!match` | next |
+| M6+ | Objects, modules, VM, graphics, tooling | planned |
 
 ## Build
 
@@ -45,7 +46,7 @@ You need [Rust](https://rustup.rs) 1.75 or newer.
 cargo build
 cargo test
 cargo run -p delix-cli -- run examples/run_me.dlx    # run a program
-cargo run -p delix-cli -- check examples/hello.dlx   # syntax check
+cargo run -p delix-cli -- check examples/run_me.dlx  # syntax, names and types
 cargo run -p delix-cli -- parse examples/hello.dlx   # print the syntax tree
 cargo run -p delix-cli -- lex examples/hello.dlx     # print the tokens
 ```
@@ -55,6 +56,7 @@ cargo run -p delix-cli -- lex examples/hello.dlx     # print the tokens
 - [Formal grammar](docs/GRAMMAR.md)
 - [Examples](examples/)
 - [Contributing](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
 ## License
 MIT — see [LICENSE](LICENSE).

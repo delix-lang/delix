@@ -17,6 +17,7 @@ dependencies = [
  "delix-interp",
  "delix-lexer",
  "delix-parser",
+ "delix-sema",
 ]
 
 [[package]]
@@ -26,6 +27,7 @@ dependencies = [
  "delix-ast",
  "delix-lexer",
  "delix-parser",
+ "delix-sema",
 ]
 
 [[package]]
@@ -38,4 +40,13 @@ version = "0.1.0"
 dependencies = [
  "delix-ast",
  "delix-lexer",
+]
+
+[[package]]
+name = "delix-sema"
+version = "0.1.0"
+dependencies = [
+ "delix-ast",
+ "delix-lexer",
+ "delix-parser",
 ]
